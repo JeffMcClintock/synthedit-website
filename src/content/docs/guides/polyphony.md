@@ -17,7 +17,7 @@ SynthEdit analyzes the signal flow within a container and only clones the module
 
 1. Place a **MIDI-CV 2** module inside the container that holds your synth voice
 2. Connect its outputs (Gate, Pitch, Velocity) to your synthesis modules
-3. Set the container's **Polyphony** property to the desired voice count
+3. Set the voice count with a **Polyphony Control** module (see [Voice Count](#voice-count)), or leave it at the default of 6
 
 The MIDI-CV 2 module acts as the "voice allocator" — it receives MIDI notes and distributes them across the available voices.
 
@@ -27,7 +27,15 @@ Every module in this chain — oscillator, filter, envelope, VCA — is cloned p
 
 ## Voice Count
 
-Configure the number of voices in the container's properties:
+The container itself has no voice-count setting in its Properties panel. The count comes from a **Polyphony Control** module (in the **MIDI** category), and you choose it with a control on the panel:
+
+1. Place a **Polyphony Control** inside the same container as your MIDI-CV 2. Pick the one under **MIDI**; the module of the same name under **Old** is the older version.
+2. Place a **List Entry4** (under **Sub-Controls**) in the same container
+3. Wire Polyphony Control's **Polyphony** output to List Entry4's **Choice** input, and the **Item List** directly below it to List Entry4's **Item List**
+4. List Entry4 now shows the voice count on the panel (6 to start with). Choose a different number from it.
+
+Polyphony Control's other outputs work the same way: wire each output, plus the Item List beside it, to its own list control. Reserve voices, voice stealing, mono mode, glide and bender range are all set like this.
+
 - **Default:** 6 voices
 - **Maximum:** 128 voices
 - Higher voice counts use more CPU proportionally
@@ -38,13 +46,13 @@ SynthEdit automatically suspends voices that are not currently active. When a no
 
 ## Reserve Voices
 
-You can reserve a number of voices to prevent voice-stealing clicks. When all voices are in use and a new note arrives, SynthEdit steals the oldest voice. Reserved voices provide a buffer so that releasing notes can complete their release phase naturally.
+You can reserve a number of voices to prevent voice-stealing clicks (Polyphony Control's **Polyphony Reserve** output). When all voices are in use and a new note arrives, SynthEdit steals the oldest voice. Reserved voices provide a buffer so that releasing notes can complete their release phase naturally.
 
 ## Mono Mode
 
-For lead synths and bass sounds, you can set polyphony to **1** for monophonic operation. This provides:
+For lead synths and bass sounds, set Polyphony Control's **Mono Mode** (or set the voice count to **1**) for monophonic operation. This provides:
 - Single-voice behavior
-- **Portamento** (pitch glide between notes) via the MIDI-CV 2 module's Portamento setting
+- **Portamento** (pitch glide between notes), set with Polyphony Control's **Glide** outputs
 
 ## Common Pitfalls
 

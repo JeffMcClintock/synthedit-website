@@ -88,31 +88,42 @@ macOS and Linux don't have this problem, because SynthEdit exports into folders 
 
 ## Exporting on Linux
 
-The Linux build is an experimental preview, and export works differently there: **VST3 export runs from the command line, not from the editor's menu.** The editor's **File > Export GMPI Plugin...** produces a `.gmpi` bundle, which is SynthEdit's own module format — not something a DAW loads. For a VST3, use `SynthEditCL`, the command-line tool that ships in the same tarball:
+The Linux build is an experimental preview, but export works from the editor's menu as it does on the other platforms:
 
-```bash
-SynthEditCL MySynth.synthedit --autosavevst3
-```
+1. Go to **File > Export Plugins...**
+2. Check the details. The Product Name and File Name start as your container's name, and **Instrument** is ticked already if the container has a MIDI In plug. Fill in Manufacturer, Version, Website and Copyright if you want them in the plugin.
+3. Leave **Format** on **VST3**. The other choice, **GMPI**, produces SynthEdit's own module format, and a DAW can't load that.
+4. Click **Export**. If the project has unsaved changes, SynthEdit offers to save first.
 
-The plugin is written to **`~/.vst3/MySynth.vst3`** — the per-user folder every Linux VST3 host scans, so there's nothing to copy afterwards. Rescan in your DAW and it's there.
+There's no folder to choose. The plugin goes to **`~/.vst3/<File Name>.vst3`**, the per-user folder every Linux VST3 host scans, so there's nothing to copy afterwards. Rescan in your DAW and it's there.
 
 The exported binary carries both a Wayland and an X11 path and picks whichever the host offers, so the same file works in an X11 host like Ardour and in a Wayland one.
 
-### The container's name becomes the plugin's name
+### Exporting from the command line
 
-There's no plugin-settings dialog in the Linux editor yet, so the name isn't something you type at export time — it's taken from the container you're exporting. Name the container before your first export and the plugin, its bundle and its identifiers all follow from it.
+To export without opening the editor (in a build script, say), use `SynthEditCL`, the command-line tool that ships next to the editor. It isn't on your `PATH`, so give its full path: `./SynthEditCL` in the folder you extracted, or this if you ran `install.sh`:
+
+```bash
+~/.local/opt/SynthEdit/SynthEditCL MySynth.synthedit --autosavevst3
+```
+
+It writes to `~/.vst3` like the menu does. With no dialog to fill in, a never-exported project takes its plugin name from the container. Once a project has been exported, it keeps the names it was given then.
+
+### Name the plugin before the first export
+
+Whether you type the names into the export dialog or let them come from the container, get them right on the first export. The identifiers a host uses to recognise your plugin are minted then and kept from that point on.
 
 :::caution[Exactly one container at the top level]
 This is where [what the export needs](#what-the-export-needs) bites hardest. If a stray exportable container is sitting beside your synth, the export either refuses with *"Many Containers in main window"*, or picks the wrong one and names your plugin after it.
 
-It matters more than it looks, because the identifiers a host uses to recognise your plugin are minted on the **first** export and then kept, so that a DAW project which already loaded your plugin still finds it next time. Getting the name right before that first export saves untangling it later.
+It matters more than it looks, because the identifiers a host uses to recognise your plugin are minted on the **first** export and then kept, so that a DAW project which already loaded your plugin still finds it next time. Exporting the right container first saves untangling it later.
 :::
 
 ### Checking the result
 
 The plugin is a normal VST3 bundle, so the usual tools apply. Steinberg's `validator` from the VST3 SDK is the quickest confidence check — it exercises the whole plugin API and reports what a strict host would object to. Then load it in a DAW and play it: a validator pass proves the plugin is well-formed, not that it makes the sound you meant.
 
-If an export doesn't produce the file you expect, `SynthEditCL` prints the reason and exits non-zero, and `export_log.txt` lists every module the plugin needs and whether it was copied in.
+If an export doesn't produce the file you expect, the editor shows the reason when it finishes (`SynthEditCL` prints it and exits non-zero). `export_log.txt` lists every module the plugin needs and whether it was copied in. Despite the folder's name, on Linux and Windows the log is written to `SynthEdit Projects/Mac Export/` in your Documents folder (on Linux that's `~/SynthEdit Projects/Mac Export/`). On macOS it goes in your home folder.
 
 ## Including Audio, MIDI and SoundFont Files
 

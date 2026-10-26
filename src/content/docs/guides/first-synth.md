@@ -243,7 +243,7 @@ Start the audio engine and play. Each key press is now a note that starts, susta
 The VCA is built to notice when its volume input reaches zero, and that's what lets SynthEdit put a finished note to sleep — the oscillator and filter upstream of it stop using CPU until the next note. See [Optimizing CPU](../optimizing-cpu/).
 :::
 
-MIDI-CV 2's **Trigger** output is the alternative to **Gate** here: it pulses at the start of every note, even one played while the previous key is still down, so an envelope wired to **Trigger** restarts cleanly on repeated notes instead of waiting for the gate to drop.
+ADSR2 also has a **Trigger** input. Trigger starts a note and Gate holds it on, so wire MIDI-CV 2's **Trigger** output to ADSR2's **Trigger** input as well as Gate to Gate. Keep the Gate cord: Trigger is only a short pulse, and an envelope with nothing but Trigger on its Gate would release as soon as it started. With both wired, the envelope restarts on every note, including one played while the previous key is still held, instead of waiting for the gate to drop.
 
 ## 15. Wrap the voice in a container
 

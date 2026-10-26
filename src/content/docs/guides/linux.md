@@ -51,11 +51,12 @@ modules are scanned from `~/.local/share/SynthEdit/modules`.
 ## Audio and MIDI
 
 Audio output goes through **PipeWire**, to the system default device — there is
-no JACK or plain-ALSA audio backend. The engine starts automatically; toggle it
-with **Audio > Run**. MIDI input uses the ALSA sequencer, and every connected
-MIDI device is opened by default, so a plugged-in keyboard just works.
+no JACK or plain-ALSA audio backend. The engine starts automatically; stop and
+restart it with **Audio > Stop Audio** and **Audio > Start Audio**. MIDI input
+uses the ALSA sequencer, and every connected MIDI device is opened by default,
+so a plugged-in keyboard just works.
 
-**Edit > Preferences** (Ctrl+,) sets the sample rate, buffer size and MIDI
+**View > Preferences...** sets the sample rate, buffer size and MIDI
 input/output. Changes take effect immediately — a running engine is restarted
 for you. The audio device list currently offers only PipeWire's default sink;
 to send SynthEdit somewhere else, route it in your desktop's own sound settings.
