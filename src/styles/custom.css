@@ -977,24 +977,6 @@ nav.sidebar .top-level > li > details > summary {
 	.se-demo-shot-display { max-width: 220px; }
 }
 
-/* Changelog scroller */
-.se-changelog-scroll {
-	max-height: 400px;
-	overflow-y: auto;
-	border: 1px solid var(--sl-color-hairline-shade);
-	border-radius: 8px;
-	padding: 1rem 1.25rem;
-	background: var(--sl-color-bg-inline-code);
-	font-size: 0.9rem;
-	line-height: 1.7;
-}
-.se-changelog-scroll::-webkit-scrollbar { width: 6px; }
-.se-changelog-scroll::-webkit-scrollbar-track { background: transparent; }
-.se-changelog-scroll::-webkit-scrollbar-thumb {
-	background: var(--sl-color-gray-4);
-	border-radius: 3px;
-}
-
 /* "What's New" highlights grid — compact 2-column variant of .se-cards
    for use inside docs pages where the content column is narrower. */
 .se-whatsnew {
@@ -1019,12 +1001,6 @@ nav.sidebar .top-level > li > details > summary {
 @media (max-width: 600px) {
 	.se-whatsnew { grid-template-columns: 1fr; }
 	.se-whatsnew .se-card:last-child:nth-child(odd) { grid-column: auto; }
-}
-
-/* Common Issues — smaller sub-headers so each entry reads as a compact FAQ
-   item rather than a full-size section heading (default h3 is 24–29px). */
-.se-common-issues h3 {
-	font-size: 1.25rem;
 }
 
 /* ============================================================

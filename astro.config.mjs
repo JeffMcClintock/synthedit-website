@@ -7,7 +7,7 @@ export default defineConfig({
 	site: 'https://synthedit.com',
 	redirects: {
 		// Shadows the old CMS /purchase/ page, whose Microsoft Store link is dead.
-		'/purchase': '/guides/installation/#buying-a-licence',
+		'/purchase': '/guides/licence/#buying-a-licence',
 	},
 	integrations: [
 		starlight({
@@ -32,7 +32,8 @@ export default defineConfig({
 					items: [
 						{ label: 'Introduction', slug: 'guides/introduction' },
 						{ label: 'Audio Demos', slug: 'guides/audio-demos' },
-						{ label: 'Installation', slug: 'guides/installation' },
+						{ label: 'Download', slug: 'guides/installation' },
+						{ label: 'Licence & Activation', slug: 'guides/licence' },
 						{ label: 'Your First Synth', slug: 'guides/first-synth' },
 					],
 				},
@@ -52,6 +53,7 @@ export default defineConfig({
 						{ label: 'C++ SDK', slug: 'guides/sdk' },
 						{ label: 'SDK: Controllers', slug: 'guides/sdk-controllers' },
 						{ label: 'Building Modules with GitHub Actions', slug: 'guides/building-modules-with-github-actions' },
+						{ label: 'SynthEdit on Linux', slug: 'guides/linux' },
 						{ label: 'Using SynthEdit with a DAW', slug: 'guides/using-with-daw' },
 						{ label: 'Presets', slug: 'guides/presets' },
 						{ label: 'Rendering to Disk', slug: 'guides/rendering-to-disk' },
@@ -113,6 +115,7 @@ export default defineConfig({
 						{ label: 'Technical Specifications', slug: 'guides/technical-specs' },
 						{ label: 'FAQ', slug: 'guides/faq' },
 						{ label: 'Community', slug: 'community' },
+						{ label: "What's New in 1.6", slug: 'guides/whats-new' },
 						{ label: 'Changelog', slug: 'changelog' },
 					],
 				},

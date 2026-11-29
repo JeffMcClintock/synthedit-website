@@ -7,7 +7,7 @@ description: Common questions and troubleshooting tips for SynthEdit.
 
 ### What platforms does SynthEdit run on?
 
-SynthEdit requires **Windows 10 or later** (64-bit). A **macOS** version is also available. There's an experimental **Linux** preview too, which requires a **Wayland** desktop session — the editor is a native Wayland client, so it won't run under X11. See the [Installation](../installation/) page for download links.
+SynthEdit requires **Windows 10 or later** (64-bit). A **macOS** version is also available. There's an experimental **Linux** preview too, which requires a **Wayland** desktop session — the editor is a native Wayland client, so it won't run under X11. See the [Download](../installation/) page for download links, and the [Linux guide](../linux/) for what the Linux build needs.
 
 That Wayland requirement covers the editor only. Plugins exported from SynthEdit work on Windows 7+ (VST) and macOS 10.15 Catalina or later (VST3 and Audio Unit, Intel and Apple Silicon). Linux export works too, though it's very new. A Linux plugin carries both display-server paths in one binary and picks whichever the host supports — Wayland embedding where it's offered (VST3 3.8.0+), X11 otherwise, which is what an X11 DAW like **Ardour** uses. One build covers both; test yours before shipping.
 
@@ -45,7 +45,7 @@ Yes. A single license covers all current versions.
 
 SynthEdit disables Save, Save As and the toolbar Save button when it can't find an active license for your copy — for example if it was never activated, or the 60-day demo has run out. They're also greyed out when no project is open.
 
-To fix it, open the registration settings and click **Activate**. Once your license shows as active, Save and Save As enable straight away, with no restart. See [Activation](../installation/#activation) for the steps.
+To fix it, open the registration settings and click **Activate**. Once your license shows as active, Save and Save As enable straight away, with no restart. See [Activation](../licence/#activation) for the steps.
 
 If you had a license from an earlier version, create a **Moonbase** account (the **Activate** button takes you there) using the email address you originally registered with. Most existing customers' addresses are already imported, so it usually works at once. If it doesn't, email [jef@synthedit.com](mailto:jef@synthedit.com) with the address you used and your license will be added to your account.
 
@@ -53,7 +53,7 @@ In the meantime you won't lose your work: closing the project still offers a **S
 
 ### How much does SynthEdit cost?
 
-A license is **€170** — a single payment, not a subscription, and it covers all current versions. Plugins you export are royalty-free, so there's nothing further to pay on what you build and sell. See [Buying a licence](../installation/#buying-a-licence) for how to pay. You can use the full program free for 60 days before deciding, and the experimental Linux build is free while it's in preview.
+A license is **€170** — a single payment, not a subscription, and it covers all current versions. Plugins you export are royalty-free, so there's nothing further to pay on what you build and sell. See [Buying a licence](../licence/#buying-a-licence) for how to pay. You can use the full program free for 60 days before deciding, and the experimental Linux build is free.
 
 ### What keyboard shortcuts are useful?
 
@@ -65,6 +65,22 @@ A license is **€170** — a single payment, not a subscription, and it covers 
 | **Shift+mousewheel** | Scroll horizontally |
 | **Ctrl+mousewheel** | Zoom in/out |
 | **Arrow keys** | Move selected objects |
+
+---
+
+## Common Issues
+
+### Module XML Problems
+
+This happens when a third-party module has typos in its XML definition. The fix is to **get the latest update for those modules** from their original developer — newer versions correct these mistakes.
+
+### Scrolling or Zooming Past the Document Bounds
+
+You can now scroll and zoom beyond the edges of the document. This is **intentional** — it lets you position the part of the document you're working on comfortably within the view.
+
+### Slight Delay When Resizing the Module Browser
+
+There is a slight delay when you adjust the size of the module browser. This is **intentional** — it reduces the load on your graphics card from recreating a fresh swapchain on every size change.
 
 ---
 

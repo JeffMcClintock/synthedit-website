@@ -53,7 +53,7 @@ Feedback loops are not directly supported due to the block-based processing arch
 | **Processor** | Any modern 64-bit CPU |
 | **RAM** | Depends on patch complexity |
 
-See the [Installation](../installation/) page for the full per-platform requirements and download links.
+See the [Download](../installation/) page for download links, and the [Linux guide](../linux/) for the full Linux requirements.
 
 ## File Formats
 

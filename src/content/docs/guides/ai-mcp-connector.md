@@ -20,8 +20,8 @@ It's a thin wrapper around the headless `SynthEditCL` command-line tool, exposin
 You need three things, all installed normally — **no source checkout, no compilation**:
 
 1. **The headless `SynthEditCL` tool** — any 1.6.x build.
-   - **macOS:** `SynthEditCL` ships inside `SynthEdit.app`. Just install SynthEdit and you're done — no extra step. (A standalone [SynthEditCL_mac.zip](https://synthedit.com/release_1_6/SynthEditCL_mac.zip) exists if you don't want the GUI.)
-   - **Windows:** install the separate [SynthEditCL Installer](https://synthedit.com/release_1_6/SynthEditCL-Installer.exe) (small, standalone). See the [installation guide](../installation/#ai-assistant-support) for details.
+   - **macOS:** `SynthEditCL` ships inside `SynthEdit.app`. Just install SynthEdit and you're done — no extra step. (A standalone [SynthEditCL_mac.zip](https://synthedit.com/release_1_6/SynthEditCL_mac.zip) exists if you don't want the GUI: unzip it and point `SE_CLI` at `SynthEditCL.app/Contents/MacOS/SynthEditCL`.)
+   - **Windows:** install the separate [SynthEditCL Installer](https://synthedit.com/release_1_6/SynthEditCL-Installer.exe) (small, standalone). It works with or without the GUI. Tick "Add to PATH" in the installer if you want `SynthEditCL.exe` available system-wide (recommended).
    - **Linux:** download and extract [SynthEditCL for Linux](https://synthedit.com/release_1_6/SynthEditCL-linux-x64.tar.gz). Fully headless — no Wayland session or GPU needed, works over ssh and in CI. Extract it into `/opt` or your home directory and the server finds it automatically (see below).
 2. **[Node.js 18 or later](https://nodejs.org/)** — needed to run the MCP server. The LTS download is fine.
 3. **An MCP host** — e.g. [Claude Code](https://claude.com/claude-code) or [Claude Desktop](https://claude.ai/download).
