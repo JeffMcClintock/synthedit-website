@@ -123,6 +123,10 @@ You don't choose a folder; the **Exported OK** message lists every file the expo
 
 See [Creating VST Plugins](../creating-vst-plugins/#where-the-exported-plugins-go) for the full table.
 
+### Export fails with "Unable to write to VST Plugin Folder". How do I fix it?
+
+Windows doesn't let programs write to `C:\Program Files\Common Files\VST3` by default. Close your DAW first (a loaded plugin can't be replaced), make sure the `VST3` folder exists, then give the **Users** group **Write** and **Modify** permission on it: right-click the folder, **Properties**, **Security**, **Edit**. See [If the export fails on Windows](../creating-vst-plugins/#if-the-export-fails-on-windows) for the step-by-step.
+
 ### Can SynthEdit make effect plugins, not just synthesizers?
 
 Yes. SynthEdit can create both instrument (VSTi) and effect (VST) plugins. If your project has no MIDI input, it will export as an effect plugin.

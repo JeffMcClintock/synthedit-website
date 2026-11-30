@@ -63,6 +63,29 @@ One export produces the plugin for **both** Windows and macOS. The version for t
 - **Exported on a Mac?** It's in the Library folder inside your **home** folder (`~/Library`), not the top-level `/Library` on the system drive. The folder is `Plug-Ins/VST3`, not just `VST3`. Finder hides `~/Library`: press **Cmd+Shift+G** in Finder and paste `~/Library/Audio/Plug-Ins/VST3`.
 :::
 
+### If the export fails on Windows
+
+The Windows VST3 folder, `C:\Program Files\Common Files\VST3`, sits under Program Files, and by default Windows doesn't let ordinary programs write there. If SynthEdit can't write to it, the export stops with a message such as:
+
+- *Unable to write to VST Plugin Folder. Ensure folder exists, and folder's Write and Modify permissions are enabled.*
+- *Unable to clear VST3 output folder. Try running as Administrator.*
+- *Can't create VST Plugin file.*
+
+Each message ends with the folder or file involved and the reason Windows gave. Work through these in order:
+
+1. **Close your DAW.** While a DAW has your plugin loaded, Windows locks its files and SynthEdit can't replace them. This is the usual cause when exporting worked before and now doesn't. Close the DAW, or remove the plugin from every track, then export again.
+2. **Make sure the folder exists.** In File Explorer, go to `C:\Program Files\Common Files`. If there's no `VST3` folder, create one. Windows asks for permission to do this.
+3. **Allow writing to the folder.** This is a one-off fix:
+   1. Right-click the `VST3` folder and choose **Properties**.
+   2. Open the **Security** tab and click **Edit**. Accept the Windows security prompt if one appears.
+   3. In the list of names, select **Users**.
+   4. Under **Allow**, tick **Modify** and **Write**.
+   5. Click **OK** to close both windows.
+
+Running SynthEdit as administrator also gets past the error: right-click SynthEdit in the Start menu and choose **Run as administrator**. You'd need to do that every time you export, so changing the folder's permissions once is the better fix.
+
+macOS and Linux don't have this problem, because SynthEdit exports into folders inside your own home folder.
+
 ## Exporting on Linux
 
 The Linux build is an experimental preview, and export works differently there: **VST3 export runs from the command line, not from the editor's menu.** The editor's **File > Export GMPI Plugin...** produces a `.gmpi` bundle, which is SynthEdit's own module format — not something a DAW loads. For a VST3, use `SynthEditCL`, the command-line tool that ships in the same tarball:
