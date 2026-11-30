@@ -6,7 +6,10 @@ description: Full version history of SynthEdit changes and fixes.
 Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../guides/whats-new/).
 
 **Unreleased**
-- less jank on editing operations, Windows
+- a prefab id holding a full path works on macOS and Linux
+
+**v1.6.245** — 2026-11-30
+- EditorScreenshot builds with the solution
 
 **v1.6.244** — 2026-11-26
 - less jank on editing operations, macOS
@@ -15,7 +18,6 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 
 **v1.6.243** — 2026-11-23
 - File Dialog ignores extensions the picker rejects, reports failures
-- File Dialog 'save' mode fixed
 
 **v1.6.242** — 2026-11-19
 - Debug JUCE plugins no longer assert staticInitCheck2.empty() on unload"
@@ -95,17 +97,15 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - Export Plugins opens in its own modal window on Linux
 
 **v1.6.223** — 2026-10-16
-- the export's own \<Controller/> owns MpController; the engine preset rides a blob parameter
 - the GMPI-wrapper VST3 path is compiled out of Release builds on Windows/mac
 - the GMPI plugin XML carries the vendor URL and email
 - qualify Rect and Point in ViewBase.cpp, which macOS's MacTypes.h also declares
 - developer-only 'Use GMPI Wrappers' checkbox composes the Windows VST3 from the GMPI bundle
 - apply every automation point in a parameter queue, not only the last
-- SE_GMPI_TRACE, an env-gated stderr trace of what reaches the engine and the controller
-- SE_GMPI_TRACE in the editor reports the view transform, the clip, and the pixels the children drew
 - CContainer's friend declaration follows ExportAsPlugin's new useGmpiWrappers parameter
 
 **v1.6.222** — 2026-10-16
+- the export's own \<Controller/> owns MpController; the engine preset rides a blob parameter
 - the editor answers its panel size from measure(), so a CLAP host no longer gets 1x1
 - the Linux export honours the host's offline render mode
 - tempo validity follows what the wrapper delivered, keep the host's bar phase
@@ -116,6 +116,8 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - include BundleInfo.h in ViewBase.cpp
 - accept an instrument's own bus layout in setBusArrangements
 - a reused note ID no longer sends note-offs to a released key
+- SE_GMPI_TRACE, an env-gated stderr trace of what reaches the engine and the controller
+- SE_GMPI_TRACE in the editor reports the view transform, the clip, and the pixels the children drew
 - SE_GMPI_TRACE in the editor (pointer, panel build, child layout, first renders, image load) and the controller's panel-to-host and DspMessages sends
 - Number Entry and Text Edit open on Trigger's falling edge
 - MpParameter::getDefaultNormalized
@@ -547,6 +549,7 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - right-click context menu now works on panel-view modules
 - resize the Properties Browser columns by dragging the divider
 - left-align all value fields and tick boxes in Properties Browser
+- keep in-place edit alive across a caret-reposition click
 - keep TopStripLayout routing in sync with logical capture (pickup-drag auto-scroll)
 - highlight the hovered row in the Properties Browser
 - headless mouse + keyboard injection for panel GUI testing
@@ -555,7 +558,6 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 **v1.6.148** — 2026-07-01
 - suppress leading context-menu separator in WinUI menu
 - migrate Mac MIDI automation dialog to RawView SetValue
-- keep in-place edit alive across a caret-reposition click
 - fix crash when attempting to open non-wav file in waveplayer
 - double-click a MouseTarget to edit the NumberEntry beneath it
 - click to position the caret while editing a NumberEntry
