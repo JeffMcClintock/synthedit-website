@@ -210,8 +210,8 @@ installed on that Linux machine first, either as the universal bundle or as the 
 ## SDK3 modules (.sem)
 
 Everything above applies to modules written with the older SDK3, with `.sem` in place of
-`.gmpi`. One addition: an SDK3 bundle also needs the module's XML file in `Contents/Resources`,
-named after the module (`MyFilter.xml`). The
+`.gmpi`. The macOS build of an SDK3 module already carries the module's XML in
+`Contents/Resources`; leave it there when you merge. The
 [Community Modules](https://github.com/JeffMcClintock/CommunityModules) repo builds some twenty
 SDK3 and GMPI modules for all three platforms and merges them this way; its CMake files and
 workflow are a working reference.
