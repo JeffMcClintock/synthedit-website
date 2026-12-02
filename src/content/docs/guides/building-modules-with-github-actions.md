@@ -284,7 +284,9 @@ GMPI lives at [github.com/JeffMcClintock/GMPI](https://github.com/JeffMcClintock
 - **Standalone plugin formats** — add `VST3 AU CLAP` to `FORMATS_LIST` and the same source
   also builds `.vst3`, `.component`, and `.clap`.
 - **A universal bundle** — instead of two installers, merge the Windows DLL and the macOS
-  bundle into one cross-platform `.gmpi` (see the [CommunityModules repo](https://github.com/JeffMcClintock/CommunityModules)).
+  bundle into one cross-platform `.gmpi`. SynthEdit on Windows needs this to export your
+  module into a macOS plugin, and it is how a Linux build is added. See
+  [Porting modules to macOS and Linux](../porting-modules/).
 - **Code signing** — sign the installer with a code-signing certificate (Windows) or a
   Developer ID + `notarytool` (macOS) to remove the first-run warnings.
 

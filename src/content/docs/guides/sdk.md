@@ -275,6 +275,8 @@ You don't need to own a Mac to ship Mac builds. The recommended approach is **[B
 
 If you do have a Mac, the SDK's Xcode workspace builds Universal Binaries (Intel + Apple Silicon) directly.
 
+A module built only on Windows shows as **Windows only** in the export log, and the macOS plugin is exported without it. [Porting modules to macOS and Linux](../porting-modules/) covers what to change in the code and how to package the builds so one export works on every platform.
+
 (An older approach used the **Community Modules build service** on Azure DevOps, which returns built `.sem` and `.bundle` artifacts from a CMake project; the GitHub Actions workflow above is now preferred.)
 
 ## Distribution and licensing

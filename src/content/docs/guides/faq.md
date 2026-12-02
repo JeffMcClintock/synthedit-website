@@ -393,6 +393,10 @@ You don't need a Mac — you can build both Windows and macOS modules in the clo
 
 (An older approach used the Community Modules build system on Azure DevOps; the GitHub Actions workflow above is the current recommendation.)
 
+### The export log says my module is "Windows only". What does that mean?
+
+SynthEdit found no macOS build of that module, so the macOS VST3 and Audio Unit were exported without it. The Windows plugin is fine. To fix it, build the module for macOS (and Linux, if you want) and install it as a universal bundle. See [Porting modules to macOS and Linux](../porting-modules/).
+
 ### What compiler should I use for building SEMs?
 
 Visual Studio 2015 through 2022 all work. GCC is also supported. For Mac builds, Xcode is required.
