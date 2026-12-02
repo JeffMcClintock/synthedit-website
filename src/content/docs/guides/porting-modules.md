@@ -32,8 +32,13 @@ The Windows plugin is fine in every case. If you only release for Windows, you c
 note.
 
 SynthEdit counts a module as having a macOS build only when it is installed as a **universal
-bundle**: a folder that holds the binaries for each platform, plus the module's XML. A lone
-`MyFilter.gmpi` file is always Windows only. The rest of this page is how to make that bundle.
+bundle**: a folder that holds the binaries for each platform. A lone `MyFilter.gmpi` file is
+always Windows only. The rest of this page is how to make that bundle.
+
+:::note[Needs a recent SynthEdit]
+Use a SynthEdit build newer than **1.6.247**. Earlier builds mark a module "Windows only" even
+when it is installed as a universal bundle.
+:::
 
 ## Step 1: Make the code portable
 
@@ -61,58 +66,7 @@ the same handful of ways:
 
 If an AI assistant wrote the module, give it this list and ask it to check the source against it.
 
-## Step 2: Put the XML in its own file
-
-SynthEdit on Windows can't run a macOS binary to ask what the module is, so it reads the
-module's XML from the bundle instead. That means the XML has to exist as a file, not only as a
-string inside the `.cpp`.
-
-For a module called `MyFilter`:
-
-1. Move the XML out of `MyFilter.cpp` into `MyFilter.xml`, wrapped in a `<PluginList>` element.
-2. Register the class by its id alone. The id must match the XML's `<Plugin id="...">` exactly:
-
-   ```cpp
-   auto r = Register<MyFilter>::withId("My Filter");
-   ```
-
-3. Add `MyFilter.rc` and `resource.h`, which compile the XML into the Windows build:
-
-   ```c
-   // MyFilter.rc
-   #include "resource.h"
-   IDR_GMPXML1             GMPXML                  "MyFilter.xml"
-   ```
-
-   ```c
-   // resource.h
-   #define IDR_GMPXML1                     1
-   ```
-
-4. In the module's `CMakeLists.txt`, add `HAS_XML`, and one line that puts the XML inside the
-   macOS bundle:
-
-   ```cmake
-   gmpi_plugin(
-       PROJECT_NAME ${PROJECT_NAME}
-       HAS_DSP
-       HAS_XML
-       FORMATS_LIST GMPI
-       SOURCE_FILES
-           ${PROJECT_NAME}.cpp
-           resource.h
-   )
-
-   # macOS: ship the XML in the bundle's Resources folder, where SynthEdit reads it.
-   set_source_files_properties(${PROJECT_NAME}.xml PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-   ```
-
-The XML file must be named after the module (`MyFilter.xml` for `MyFilter.gmpi`). A complete
-working example is
-[Gain_with_resource_xml](https://github.com/JeffMcClintock/GMPI-plugins/tree/main/plugins/Gain_with_resource_xml)
-in the GMPI-plugins repo.
-
-## Step 3: Build for each platform
+## Step 2: Build for each platform
 
 The module builds with CMake on every platform:
 
@@ -141,7 +95,7 @@ set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE STRING "macOS build architectur
 
 ### Linux
 
-Produces `MyFilter.gmpi`, a single file, with `MyFilter.gmpi.xml` beside it. Build on
+Produces `MyFilter.gmpi`, a single file. Build on
 **Ubuntu 24.04**: that gives a module that runs on every system SynthEdit for Linux supports.
 A module built on a newer distribution may not load on an older one.
 
@@ -154,7 +108,7 @@ cmake --build build
 
 ### All three on GitHub Actions
 
-One job builds each platform, and a second merges the results (Step 4):
+One job builds each platform, and a second merges the results (Step 3):
 
 ```yaml
 jobs:
@@ -198,7 +152,7 @@ jobs:
 `merge_bundles.py` is the script the Community Modules use. Copy it into your repo from
 [CommunityModules/.github/scripts](https://github.com/JeffMcClintock/CommunityModules/blob/master/.github/scripts/merge_bundles.py).
 
-## Step 4: Make the universal bundle
+## Step 3: Make the universal bundle
 
 A universal bundle is the macOS bundle with the other platforms' binaries added in their own
 folders:
@@ -209,8 +163,6 @@ MyFilter.gmpi/                     ← a folder
    ├─ Info.plist
    ├─ MacOS/
    │  └─ MyFilter                  ← macOS binary (Intel + Apple Silicon)
-   ├─ Resources/
-   │  └─ MyFilter.xml              ← the module's XML (Step 2)
    ├─ x86_64-win/
    │  └─ MyFilter.gmpi             ← Windows binary
    └─ x86_64-linux/
@@ -225,7 +177,7 @@ is named after the bundle.
 You can leave a platform out. A bundle with only the `MacOS` and `x86_64-win` folders exports
 for Windows and macOS.
 
-## Step 5: Install it and export again
+## Step 4: Install it and export again
 
 Install the **whole folder**, the same on every platform:
 
@@ -258,7 +210,8 @@ installed on that Linux machine first, either as the universal bundle or as the 
 ## SDK3 modules (.sem)
 
 Everything above applies to modules written with the older SDK3, with `.sem` in place of
-`.gmpi`. Their XML is already a separate file, so Step 2 is done. The
+`.gmpi`. One addition: an SDK3 bundle also needs the module's XML file in `Contents/Resources`,
+named after the module (`MyFilter.xml`). The
 [Community Modules](https://github.com/JeffMcClintock/CommunityModules) repo builds some twenty
 SDK3 and GMPI modules for all three platforms and merges them this way; its CMake files and
 workflow are a working reference.
