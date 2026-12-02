@@ -68,54 +68,70 @@ If an AI assistant wrote the module, give it this list and ask it to check the s
 
 ## Step 2: Build for each platform
 
-The module builds with CMake on every platform:
+A module has to be compiled separately on Windows, on macOS and on Linux. You can do that on
+three computers of your own, or you can let GitHub do it. GitHub is much the easier way, even
+if you have never used it.
 
-```bash
-cmake -B build -DCMAKE_BUILD_TYPE=Release -S .
-cmake --build build --config Release
-```
+### The easy way: let GitHub build it
 
-You don't need a Mac or a Linux machine. **GitHub Actions** provides all three for free; see
-[Building modules with GitHub Actions](../building-modules-with-github-actions/) for a complete
-walkthrough of the Windows and macOS builds.
+[GitHub](https://github.com) is a website that stores your source code. You keep a copy of the
+module's folder there, called a *repository*, and send it your changes as you work.
 
-### Windows
+GitHub also has a service called **GitHub Actions**. Each time you send a change, GitHub starts
+up a fresh Windows computer, a Mac and a Linux computer, builds your module on each one, and
+hands you the finished files to download. You write the instructions once, in a small text file
+that lives in the repository. It is free for public repositories; private ones get a monthly
+allowance of free build time.
 
-Produces `MyFilter.gmpi`, a single file.
+Why this suits module builders:
 
-### macOS
+- **You don't need a Mac or a Linux machine.** You also don't have to install or learn Xcode
+  or the Linux compilers. GitHub's computers already have them.
+- **Supporting three platforms costs you nothing extra.** Every change you make is built for
+  all three automatically. Doing the same by hand means carrying the source to each machine
+  and building it there, every time.
+- **You find out quickly when a change breaks another platform.** A few minutes after you send
+  a change, GitHub shows a green tick or a red cross for each platform. A red cross comes with
+  the compiler's error message, naming the file and line. You fix it while the change is still
+  fresh in your mind, not weeks later when a Mac user complains.
+- **Every build starts clean.** It doesn't depend on what happens to be installed on your PC,
+  so "it only works on my machine" problems show up straight away.
+- **Your work is backed up, with its history.** GitHub keeps every version you send, so you can
+  see what changed and go back to an earlier one.
+- **It is easy to get help.** You can send someone a link to the failed build, or paste the
+  error message to an AI assistant, and they see exactly what the compiler saw.
 
-Produces `MyFilter.gmpi`, a bundle (a folder). Build it **universal**, for Intel and Apple
-Silicon, by setting this near the top of the master `CMakeLists.txt`, before `project()`:
+To set it up:
 
-```cmake
-set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum macOS deployment version")
-set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE STRING "macOS build architectures" FORCE)
-```
-
-### Linux
-
-Produces `MyFilter.gmpi`, a single file. Build on
-**Ubuntu 24.04**: that gives a module that runs on every system SynthEdit for Linux supports.
-A module built on a newer distribution may not load on an older one.
-
-```bash
-sudo apt-get install ninja-build g++-14
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14 -S .
-cmake --build build
-```
-
-### All three on GitHub Actions
-
-One job builds each platform, and a second merges the results (Step 3):
+1. Create a free GitHub account and put your module's source folder in a repository. The
+   [GitHub Desktop](https://desktop.github.com/) app does this without any command line. If you
+   would sooner start from a working project, copy the
+   [module example](https://github.com/JeffMcClintock/synthedit-module-example) and put your
+   module in place of its Gain module.
+2. Add the file below to the repository as `.github/workflows/build.yml`.
+3. Copy
+   [`merge_bundles.py`](https://github.com/JeffMcClintock/CommunityModules/blob/master/.github/scripts/merge_bundles.py)
+   from the Community Modules into the top folder of the repository. It is the script that
+   packs the three builds into one bundle.
+4. Send ("push") the change to GitHub, then open the **Actions** tab on the repository's web
+   page and watch the three builds run.
+5. When the run finishes with a green tick, open it and scroll down to **Artifacts**. Download
+   `universal-modules`. That is the finished universal bundle, so you can skip Step 3 and go
+   to [Step 4](#step-4-install-it-and-export-again).
 
 ```yaml
+name: Build module
+
+on:
+  push:
+  workflow_dispatch:
+
 jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - name: windows
@@ -149,8 +165,49 @@ jobs:
           path: universal
 ```
 
-`merge_bundles.py` is the script the Community Modules use. Copy it into your repo from
-[CommunityModules/.github/scripts](https://github.com/JeffMcClintock/CommunityModules/blob/master/.github/scripts/merge_bundles.py).
+If a build fails, click the red cross to read the error. It is usually one of the items in
+Step 1. Fix it, push again, and GitHub rebuilds all three.
+
+[Building modules with GitHub Actions](../building-modules-with-github-actions/) goes through a
+similar setup in more detail, including making installers and publishing a release.
+
+### Building on your own computers
+
+If you have the machines, the module builds with CMake on each of them:
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release -S .
+cmake --build build --config Release
+```
+
+#### Windows
+
+Produces `MyFilter.gmpi`, a single file.
+
+#### macOS
+
+Produces `MyFilter.gmpi`, a bundle (a folder). Build it **universal**, for Intel and Apple
+Silicon, by setting this near the top of the master `CMakeLists.txt`, before `project()`:
+
+```cmake
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum macOS deployment version")
+set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE STRING "macOS build architectures" FORCE)
+```
+
+The GitHub build needs these two lines as well.
+
+#### Linux
+
+Produces `MyFilter.gmpi`, a single file. Build on **Ubuntu 24.04**: that gives a module that
+runs on every system SynthEdit for Linux supports. A module built on a newer distribution may
+not load on an older one.
+
+```bash
+sudo apt-get install ninja-build g++-14
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14 -S .
+cmake --build build
+```
 
 ## Step 3: Make the universal bundle
 
@@ -169,8 +226,8 @@ MyFilter.gmpi/                     ← a folder
       └─ MyFilter.gmpi             ← Linux binary
 ```
 
-The merge script builds this for you. To do it by hand, start from the macOS build's
-`MyFilter.gmpi` folder, create `x86_64-win` and `x86_64-linux` inside `Contents`, and copy the
+If GitHub built your module, the `universal-modules` download is already this bundle. To make
+it by hand, start from the macOS build's `MyFilter.gmpi` folder, create `x86_64-win` and `x86_64-linux` inside `Contents`, and copy the
 Windows and Linux `MyFilter.gmpi` files into them. Keep the names exactly as shown: each binary
 is named after the bundle.
 
