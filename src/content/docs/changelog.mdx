@@ -5,6 +5,13 @@ description: Full version history of SynthEdit changes and fixes.
 
 Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../guides/whats-new/).
 
+**Unreleased**
+- added word-wrap to the Structure Group title
+
+**v1.6.251** — 2026-12-08
+- moved Structure Group behind all cables and modules
+- fixed Structure Group and Post-It drawing a solid grey box that hid cables
+
 **v1.6.249** — 2026-12-07
 - sized a VST3 plug-in's window to its panel as drawn, which some UI scales cropped
 - sized a JUCE plug-in's editor to its panel as drawn, which some UI scales cropped
@@ -92,10 +99,10 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 
 **v1.6.226** — 2026-10-18
 - VST3 editors drew at 1/scale since HWND frames moved to composition swap chains
+- --containerise acts on the container that owns the selection
 
 **v1.6.225** — 2026-10-19
 - a destroyed ModuleView unlinks itself from every connected module
-- --containerise acts on the container that owns the selection
 
 **v1.6.224** — 2026-10-16
 - reload the project after export on Linux; one result dialog
@@ -114,7 +121,7 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - qualify Rect and Point in ViewBase.cpp, which macOS's MacTypes.h also declares
 - developer-only 'Use GMPI Wrappers' checkbox composes the Windows VST3 from the GMPI bundle
 - apply every automation point in a parameter queue, not only the last
-- SE_GMPI_TRACE, an env-gated stderr trace of what reaches the engine and the controller
+- SE_GMPI_TRACE in the editor reports the view transform, the clip, and the pixels the children drew
 - CContainer's friend declaration follows ExportAsPlugin's new useGmpiWrappers parameter
 
 **v1.6.222** — 2026-10-16
@@ -129,7 +136,7 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - include BundleInfo.h in ViewBase.cpp
 - accept an instrument's own bus layout in setBusArrangements
 - a reused note ID no longer sends note-offs to a released key
-- SE_GMPI_TRACE in the editor reports the view transform, the clip, and the pixels the children drew
+- SE_GMPI_TRACE, an env-gated stderr trace of what reaches the engine and the controller
 - SE_GMPI_TRACE in the editor (pointer, panel build, child layout, first renders, image load) and the controller's panel-to-host and DspMessages sends
 - Number Entry and Text Edit open on Trigger's falling edge
 - MpParameter::getDefaultNormalized
@@ -518,12 +525,12 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - keep calcReportedLatency in step with calcDelayCompensation overrides
 - fix crash deleting a container the breadcrumb trail remembers
 - add Delay3 - modernised GMPI echo delay
+- Ctrl+D shows debuggers on selected modules of current view
 - Compensated Delay over-reported latency at some sample rates
 - Compensated Delay latches its report at compensation time and snaps it to the delay line's tap count
 
 **v1.6.156** — 2026-07-15
 - add Ctrl+D presenter command to toggle debugger on selection
-- Ctrl+D shows debuggers on selected modules of current view
 
 **v1.6.155** — 2026-07-14
 - Compensated Delay module + decoupled reported-latency pass
@@ -561,7 +568,6 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - right-click context menu now works on panel-view modules
 - resize the Properties Browser columns by dragging the divider
 - left-align all value fields and tick boxes in Properties Browser
-- keep in-place edit alive across a caret-reposition click
 - keep TopStripLayout routing in sync with logical capture (pickup-drag auto-scroll)
 - highlight the hovered row in the Properties Browser
 - headless mouse + keyboard injection for panel GUI testing
@@ -570,6 +576,7 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 **v1.6.148** — 2026-07-01
 - suppress leading context-menu separator in WinUI menu
 - migrate Mac MIDI automation dialog to RawView SetValue
+- keep in-place edit alive across a caret-reposition click
 - fix crash when attempting to open non-wav file in waveplayer
 - double-click a MouseTarget to edit the NumberEntry beneath it
 - click to position the caret while editing a NumberEntry
