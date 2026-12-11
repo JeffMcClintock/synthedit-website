@@ -37,7 +37,7 @@ git clone https://github.com/JeffMcClintock/SynthEdit_SDK
 
 The repo contains the headers (`se_sdk3/`), a large library of example modules with full source, Visual Studio solution files, an Xcode workspace, and `CMakeLists.txt` for CMake builds. It uses a **BSD-style license** — you can redistribute it, ship it inside commercial plugins, and modify it freely.
 
-If you'd rather grab a snapshot zip than clone, the [SDK page on synthedit.com](https://synthedit.com/software-development-kit/) has `se_sdk.zip` (latest) and `se_sdk_stable.zip` (last known-good release).
+If you'd rather grab a snapshot zip than clone, the [SDK page on synthedit.com](https://synthedit.com/software-development-kit/) has `SynthEdit_SDK.zip` (the headers and module source exactly as built into the latest SynthEdit 1.5 release) and `se_sdk_stable.zip` (last known-good release).
 
 ## Anatomy of an SEM v3 module
 
