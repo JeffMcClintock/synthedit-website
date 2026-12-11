@@ -6,6 +6,9 @@ description: Full version history of SynthEdit changes and fixes.
 Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../guides/whats-new/).
 
 **Unreleased**
+- added a Rectangle that draws behind other controls
+
+**v1.6.252** — 2026-12-08
 - added word-wrap to the Structure Group title
 
 **v1.6.251** — 2026-12-08
@@ -36,7 +39,6 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 
 **v1.6.243** — 2026-11-23
 - File Dialog ignores extensions the picker rejects, reports failures
-- File Dialog 'save' mode fixed
 
 **v1.6.242** — 2026-11-19
 - Debug JUCE plugins no longer assert staticInitCheck2.empty() on unload"
@@ -116,16 +118,15 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - Export Plugins opens in its own modal window on Linux
 
 **v1.6.223** — 2026-10-16
+- the export's own \<Controller/> owns MpController; the engine preset rides a blob parameter
 - the GMPI-wrapper VST3 path is compiled out of Release builds on Windows/mac
 - the GMPI plugin XML carries the vendor URL and email
 - qualify Rect and Point in ViewBase.cpp, which macOS's MacTypes.h also declares
 - developer-only 'Use GMPI Wrappers' checkbox composes the Windows VST3 from the GMPI bundle
 - apply every automation point in a parameter queue, not only the last
-- SE_GMPI_TRACE in the editor reports the view transform, the clip, and the pixels the children drew
 - CContainer's friend declaration follows ExportAsPlugin's new useGmpiWrappers parameter
 
 **v1.6.222** — 2026-10-16
-- the export's own \<Controller/> owns MpController; the engine preset rides a blob parameter
 - the editor answers its panel size from measure(), so a CLAP host no longer gets 1x1
 - the Linux export honours the host's offline render mode
 - tempo validity follows what the wrapper delivered, keep the host's bar phase
@@ -137,6 +138,7 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - accept an instrument's own bus layout in setBusArrangements
 - a reused note ID no longer sends note-offs to a released key
 - SE_GMPI_TRACE, an env-gated stderr trace of what reaches the engine and the controller
+- SE_GMPI_TRACE in the editor reports the view transform, the clip, and the pixels the children drew
 - SE_GMPI_TRACE in the editor (pointer, panel build, child layout, first renders, image load) and the controller's panel-to-host and DspMessages sends
 - Number Entry and Text Edit open on Trigger's falling edge
 - MpParameter::getDefaultNormalized
