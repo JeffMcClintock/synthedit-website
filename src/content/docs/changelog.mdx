@@ -5,6 +5,12 @@ description: Full version history of SynthEdit changes and fixes.
 
 Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../guides/whats-new/).
 
+**v1.6.254** — 2026-12-13
+- fixed the Properties panel showing the first item for a list parameter's value
+- fixed the Preferences window having no way to close without a title bar, and menus not working while it was open
+- fixed an exported plug-in losing its parameter values when a DAW session was reloaded
+- fixed a List Entry having no MIDI row in the Properties panel
+
 **v1.6.253** — 2026-12-11
 - added a Rectangle that draws behind other controls
 
@@ -39,6 +45,7 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 
 **v1.6.243** — 2026-11-23
 - File Dialog ignores extensions the picker rejects, reports failures
+- File Dialog 'save' mode fixed
 
 **v1.6.242** — 2026-11-19
 - Debug JUCE plugins no longer assert staticInitCheck2.empty() on unload"
@@ -118,7 +125,6 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - Export Plugins opens in its own modal window on Linux
 
 **v1.6.223** — 2026-10-16
-- the export's own \<Controller/> owns MpController; the engine preset rides a blob parameter
 - the GMPI-wrapper VST3 path is compiled out of Release builds on Windows/mac
 - the GMPI plugin XML carries the vendor URL and email
 - qualify Rect and Point in ViewBase.cpp, which macOS's MacTypes.h also declares
@@ -127,6 +133,7 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - CContainer's friend declaration follows ExportAsPlugin's new useGmpiWrappers parameter
 
 **v1.6.222** — 2026-10-16
+- the export's own \<Controller/> owns MpController; the engine preset rides a blob parameter
 - the editor answers its panel size from measure(), so a CLAP host no longer gets 1x1
 - the Linux export honours the host's offline render mode
 - tempo validity follows what the wrapper delivered, keep the host's bar phase
@@ -527,12 +534,12 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - keep calcReportedLatency in step with calcDelayCompensation overrides
 - fix crash deleting a container the breadcrumb trail remembers
 - add Delay3 - modernised GMPI echo delay
-- Ctrl+D shows debuggers on selected modules of current view
 - Compensated Delay over-reported latency at some sample rates
 - Compensated Delay latches its report at compensation time and snaps it to the delay line's tap count
 
 **v1.6.156** — 2026-07-15
 - add Ctrl+D presenter command to toggle debugger on selection
+- Ctrl+D shows debuggers on selected modules of current view
 
 **v1.6.155** — 2026-07-14
 - Compensated Delay module + decoupled reported-latency pass
@@ -570,6 +577,7 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - right-click context menu now works on panel-view modules
 - resize the Properties Browser columns by dragging the divider
 - left-align all value fields and tick boxes in Properties Browser
+- keep in-place edit alive across a caret-reposition click
 - keep TopStripLayout routing in sync with logical capture (pickup-drag auto-scroll)
 - highlight the hovered row in the Properties Browser
 - headless mouse + keyboard injection for panel GUI testing
@@ -578,7 +586,6 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 **v1.6.148** — 2026-07-01
 - suppress leading context-menu separator in WinUI menu
 - migrate Mac MIDI automation dialog to RawView SetValue
-- keep in-place edit alive across a caret-reposition click
 - fix crash when attempting to open non-wav file in waveplayer
 - double-click a MouseTarget to edit the NumberEntry beneath it
 - click to position the caret while editing a NumberEntry
@@ -695,12 +702,12 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - rounded U-turns on doubled-back connector lines
 - middle-button drag to pan document views
 - hide the Ctrl+W key-tip that followed the mouse
-- give ExportFormatType an explicit underlying type (enables forward declaration)
 - close tabs reliably via Ctrl+W and middle-click
 - ModWheel shadow fused to the wheel outline (real sheared-silhouette geometry, not a detached blob); squarer slot corners
 
 **v1.6.127** — 2026-06-11
 - suppress hover-scopes and connector highlights while dragging a module
+- give ExportFormatType an explicit underlying type (enables forward declaration)
 - forward-declare ExportFormatType with explicit underlying type (fixes macOS clang build)
 
 **v1.6.126** — 2026-06-11
