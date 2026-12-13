@@ -5,6 +5,10 @@ description: Full version history of SynthEdit changes and fixes.
 
 Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../guides/whats-new/).
 
+**Unreleased**
+- fixed the default skin's lines.txt not being found by its exact name
+- fixed the Export Plugins window opening taller than a small or scaled screen, with its buttons out of reach
+
 **v1.6.254** — 2026-12-13
 - fixed the Properties panel showing the first item for a list parameter's value
 - fixed the Preferences window having no way to close without a title bar, and menus not working while it was open
@@ -36,6 +40,7 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - a prefab id holding a full path works on macOS and Linux
 
 **v1.6.245** — 2026-11-30
+- less jank on editing operations, Windows
 - EditorScreenshot builds with the solution
 
 **v1.6.244** — 2026-11-26
@@ -45,7 +50,6 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 
 **v1.6.243** — 2026-11-23
 - File Dialog ignores extensions the picker rejects, reports failures
-- File Dialog 'save' mode fixed
 
 **v1.6.242** — 2026-11-19
 - Debug JUCE plugins no longer assert staticInitCheck2.empty() on unload"
@@ -374,10 +378,10 @@ Every release in the v1.6 line. For the highlights, see [What's new in 1.6](../g
 - Export GMPI Plugin from the Wayland editor's File menu
 
 **v1.6.185** — 2026-08-14
+- profile structure-view scroll rendering across d2d/cpu backends
 - correct stale IO_base.h include path in CoreMidiDriver.cpp
 
 **v1.6.184** — 2026-08-14
-- profile structure-view scroll rendering across d2d/cpu backends
 - cache structure-view brushes for faster scroll redraw
 
 **v1.6.183** — 2026-08-13
